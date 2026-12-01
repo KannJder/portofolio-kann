@@ -1,19 +1,97 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b31"><meta name="description" content="Arkan Syahlevi — Web Developer.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080D1B">
+<meta name="description" content="Arkan Syahlevi — Web Developer. Membangun pengalaman digital yang modern, cepat, dan fungsional.">
 <title>Arkan Syahlevi — Web Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="logo" href="#home">AS<span>.</span></a><nav><a href="#about">About</a><a href="#skills">Expertise</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><a class="talk" href="#contact">Let's talk ↗</a></header>
+<div class="noise" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="Arkan Syahlevi home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ARKAN<br>SYAHLEVI</span></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#about">About</a><a href="#stack">Tech stack</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a>
+  </nav>
+  <a class="header-cta" href="#contact">LET'S TALK <span>↗</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+</header>
 <main>
-<section class="hero" id="home"><div class="meta"><span>INDEPENDENT DEVELOPER / INDONESIA</span><span>● AVAILABLE FOR PROJECTS</span></div><div class="hero-grid"><div><p class="eyebrow">DESIGN MINDED. CODE DRIVEN.</p><h1>ARKAN<br><span>SYAHLEVI</span><sup>®</sup></h1><div class="intro"><b>WEB<br>DEVELOPER</b><div><p>I build digital experiences with thoughtful design and clean code.</p><a class="button" href="#projects">Explore projects ↘</a></div></div></div><div class="art"><div class="art-ring"></div><div class="art-center">AS</div><small>FIG. 01 — VISUAL STUDY</small><p>FORM FOLLOWS<br>FUNCTION.</p><span class="coords">06°12' S<br>106°49' E</span></div></div><div class="foot"><span>SCROLL TO EXPLORE</span><span>PORTFOLIO / 2026</span></div></section>
-<section class="section" id="about"><label>01 / INTRODUCTION</label><div><p class="eyebrow">A LITTLE ABOUT ME.</p><h2>Curious by nature.<br><i>Intentional</i> by design.</h2><div class="lower"><p>Saya seorang kreator yang tertarik dengan teknologi dan pengembangan website. Saya senang mengeksplorasi ide baru, membangun pengalaman digital, dan menciptakan website dengan tampilan modern serta fungsional.</p><dl><dt>NAME</dt><dd>Arkan Syahlevi</dd><dt>ROLE</dt><dd>Web Developer</dd><dt>FOCUS</dt><dd>Web Development & UI Design</dd><dt>LOCATION</dt><dd>Indonesia</dd></dl></div></div></section>
-<section class="section skills" id="skills"><label>02 / CAPABILITIES</label><div><p class="eyebrow">WHAT I WORK WITH</p><h2>Ideas into<br><i>interfaces.</i></h2><div class="skill-list"><div class="skill"><small>01</small><b>HTML</b><span>STRUCTURE</span></div><div class="skill"><small>02</small><b>CSS</b><span>VISUAL SYSTEMS</span></div><div class="skill"><small>03</small><b>JavaScript</b><span>INTERACTION</span></div><div class="skill"><small>04</small><b>Responsive Web Design</b><span>ADAPTABILITY</span></div><div class="skill"><small>05</small><b>UI / UX Design</b><span>EXPERIENCE</span></div><div class="skill"><small>06</small><b>Frontend Development</b><span>BUILD</span></div></div></div></section>
-<section class="section projects" id="projects"><label>03 / SELECTED WORK</label><div><p class="eyebrow">A FEW THINGS IN PROGRESS</p><h2>Selected<br><i>projects.</i></h2><p class="note">Ruang untuk eksperimen, konsep, dan karya yang sudah selesai. Ganti contoh ini dengan proyek aslimu.</p><div class="project"><div class="mock"><small>STUDIO / 001</small><strong>MAKE<br>IT MATTER<span>.</span></strong><small>A DIGITAL EXPERIENCE / 2026</small></div><div><small>01 — CONCEPT PROJECT</small><h3>Project Name One</h3><p>Ganti dengan deskripsi singkat tentang tujuan dan solusi proyek.</p><span class="tag">HTML · CSS · JAVASCRIPT</span></div></div><div class="project"><div class="mock second"><small>YOUR SPACE</small><strong>Good things<br>take <i>shape.</i></strong><small>INTERFACE STUDY / 02</small></div><div><small>02 — UI EXPLORATION</small><h3>Project Name Two</h3><p>Ganti dengan penjelasan ringkas fitur utama atau pendekatan desain.</p><span class="tag">RESPONSIVE · UI DESIGN</span></div></div><p class="disclaimer">SAMPLE LAYOUTS — BUKAN KLAIM PROYEK ATAU PENGALAMAN NYATA.</p></div></section>
-<section class="contact" id="contact"><p class="eyebrow">HAVE A GOOD IDEA?</p><h2>LET'S<br><i>TALK.</i></h2><a href="mailto:hello@example.com">hello@example.com ↗</a><footer><span>© 2026 ARKAN SYAHLEVI</span><span>DESIGNED WITH INTENTION.</span><a href="#home">BACK TO TOP ↑</a></footer></section>
-</main><script src="script.js"></script></body></html>
+<section class="hero" id="home">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-top"><span><i class="status-dot"></i> AVAILABLE FOR CREATIVE PROJECTS</span><span>BASED IN INDONESIA&nbsp; / &nbsp;2026</span></div>
+  <div class="hero-content">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>01</span> DIGITAL CREATOR / WEB DEVELOPER</p>
+      <h1>BUILDING<br><span class="outline">DIGITAL</span><br>EXPERIENCES<span class="blue-dot">.</span></h1>
+      <div class="hero-bottom">
+        <p>Saya Arkan — kreator yang tertarik pada teknologi dan pengembangan website. Mengubah ide menjadi pengalaman digital yang terasa hidup.</p>
+        <a class="round-link" href="#projects" aria-label="Explore projects">↓</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="Abstract blue cyber visual">
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-orbit orbit-three"></div>
+      <div class="visual-core"><span>AS</span><small>CREATIVE<br>DEVELOPER</small></div>
+      <div class="visual-cross cross-a">+</div><div class="visual-cross cross-b">+</div>
+      <div class="visual-label label-top">SYSTEM ONLINE <b></b></div><div class="visual-label label-bottom">FIG. 001 — DIGITAL FORM</div>
+      <div class="visual-coordinate">06°12' S<br>106°49' E</div>
+    </div>
+  </div>
+  <div class="hero-footer"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>PORTFOLIO — AS/26</span></div>
+</section>
+<section class="about section-wrap" id="about">
+  <div class="section-index"><span>01 / ABOUT</span><span class="index-line"></span></div>
+  <div class="section-main">
+    <p class="eyebrow">A LITTLE INTRODUCTION</p>
+    <h2>Curiosity turns<br>into <span class="blue-text">creation.</span></h2>
+    <div class="about-columns">
+      <p class="about-lead">Saya percaya website yang baik bukan hanya terlihat menarik, tetapi juga mudah digunakan, responsif, dan punya tujuan yang jelas.</p>
+      <div class="about-detail"><p>Saya senang mengeksplorasi teknologi, mempelajari hal baru, dan membangun tampilan digital dengan perhatian pada detail. Setiap proyek adalah kesempatan untuk berkembang dan mencoba sesuatu yang lebih baik.</p><div class="facts"><div><span>NAME</span><b>Arkan Syahlevi</b></div><div><span>ROLE</span><b>Web Developer</b></div><div><span>FOCUS</span><b>Frontend & UI Design</b></div><div><span>LOCATION</span><b>Indonesia</b></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="stack section-wrap" id="stack">
+  <div class="section-index"><span>02 / TECH STACK</span><span class="index-line"></span></div>
+  <div class="section-main">
+    <p class="eyebrow">TOOLS OF THE TRADE</p><h2>Made with<br><span class="blue-text">the right tools.</span></h2>
+    <div class="stack-list">
+      <div class="stack-row"><span>01</span><b>HTML5</b><small>MARKUP / STRUCTURE</small><em>↗</em></div>
+      <div class="stack-row"><span>02</span><b>CSS3</b><small>LAYOUT / VISUALS</small><em>↗</em></div>
+      <div class="stack-row"><span>03</span><b>JavaScript</b><small>INTERACTION / LOGIC</small><em>↗</em></div>
+      <div class="stack-row"><span>04</span><b>Responsive Design</b><small>ALL SCREENS</small><em>↗</em></div>
+      <div class="stack-row"><span>05</span><b>UI / UX</b><small>USER EXPERIENCE</small><em>↗</em></div>
+    </div>
+  </div>
+</section>
+<section class="projects section-wrap" id="projects">
+  <div class="section-index"><span>03 / SELECTED WORK</span><span class="index-line"></span></div>
+  <div class="section-main">
+    <p class="eyebrow">A FEW THINGS I'M EXPLORING</p><h2>Ideas in<br><span class="blue-text">progress.</span></h2>
+    <p class="section-note">Beberapa ruang untuk menampilkan karya pilihan. Ganti konten contoh ini dengan proyek yang benar-benar sudah kamu buat.</p>
+    <div class="project-grid">
+      <article class="project-card"><div class="project-art art-one"><span class="project-number">PROJECT / 001</span><div class="art-window"><div class="window-bar"><i></i><i></i><i></i></div><div class="window-content"><b>YOUR<br>NEXT<br><span>IDEA.</span></b><div class="window-line"></div></div></div><span class="art-caption">DIGITAL EXPERIENCE</span></div><div class="project-info"><div><span>01 — WEB CONCEPT</span><h3>Project Name One</h3></div><p>Deskripsi singkat tentang tujuan, fitur, dan hal menarik dari proyek ini.</p><span class="project-arrow">↗</span></div></article>
+      <article class="project-card"><div class="project-art art-two"><span class="project-number">PROJECT / 002</span><div class="orbit-shape"><b>UI</b><i></i><i></i><i></i></div><span class="art-caption">INTERFACE STUDY</span></div><div class="project-info"><div><span>02 — UI EXPLORATION</span><h3>Project Name Two</h3></div><p>Ceritakan pendekatan desain atau teknologi yang digunakan pada karya ini.</p><span class="project-arrow">↗</span></div></article>
+    </div>
+    <p class="sample-note">SAMPLE CONTENT — GANTI DENGAN KARYA ASLIMU</p>
+  </div>
+</section>
+<section class="certificates section-wrap" id="certificates">
+  <div class="section-index"><span>04 / CERTIFICATES</span><span class="index-line"></span></div>
+  <div class="section-main certificate-inner"><div><p class="eyebrow">LEARNING NEVER STOPS</p><h2>Always<br><span class="blue-text">leveling up.</span></h2></div><div class="certificate-placeholder"><span class="certificate-icon">✳</span><div><b>Certificates & learning</b><p>Tambahkan sertifikat, kursus, atau pencapaian yang ingin kamu tampilkan di sini.</p><small>YOUR NEXT MILESTONE STARTS HERE</small></div><span class="plus">+</span></div></div>
+</section>
+<section class="contact" id="contact">
+  <div class="contact-grid" aria-hidden="true"></div>
+  <p class="eyebrow"><span>05</span> HAVE A PROJECT IN MIND?</p>
+  <h2>LET'S MAKE<br><span>SOMETHING</span><br>MATTER<span class="blue-dot">.</span></h2>
+  <div class="contact-bottom"><p>Terbuka untuk ide, kolaborasi, dan kesempatan baru.</p><a class="contact-link" href="mailto:arkan@example.com">GET IN TOUCH <span>↗</span></a></div>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ARKAN<br>SYAHLEVI</span></a><span>© 2026 ARKAN SYAHLEVI</span><a href="#home">BACK TO TOP ↑</a></footer>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
