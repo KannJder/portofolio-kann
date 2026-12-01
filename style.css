@@ -46,3 +46,8 @@
   .contact-form { width: 100%; min-width: 0; }
   footer { width: 100%; }
 }
+
+/* Profile portrait image */
+.photo-image { overflow: hidden; }
+.photo-image:before { display: none; }
+.profile-photo { position: absolute; inset: 12px 12px 32px; width: calc(100% - 24px); height: calc(100% - 44px); object-fit: cover; object-position: center 38%; display: block; filter: saturate(.82) contrast(1.03); }
