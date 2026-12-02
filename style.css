@@ -207,3 +207,23 @@ body{background:#0b0c0f;color:var(--white)}
 .hanging-photo:before{display:block!important;content:"";position:absolute;width:1px;height:115px;background:#686a70;left:50%;top:-110px}
 .photo-pin{display:block!important;position:absolute;top:-116px;left:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px #438dff88;z-index:2}
 @media(max-width:760px){.social-contact{grid-template-columns:1fr;gap:7px;margin:20px auto 30px}.social-card{padding:9px 11px}.social-symbol{width:27px;height:27px;flex-basis:27px}}
+
+
+/* Small interactive details — restrained and desktop-friendly */
+.availability i{animation:status-pulse 2.2s ease-in-out infinite}
+@keyframes status-pulse{0%,100%{box-shadow:0 0 0 0 #6b9cff55}50%{box-shadow:0 0 0 5px #6b9cff00}}
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:linear-gradient(#a9c4ff0b 1px,transparent 1px),linear-gradient(90deg,#a9c4ff0b 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.work-preview:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#9dbdff12 48%,transparent 70%);transform:translateX(-110%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover .work-preview:after{transform:translateX(110%)}
+.work-card .browser,.work-card .interface-shape{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.work-card:hover .browser{transform:translateY(-5px) rotate(-1deg) scale(1.025);box-shadow:0 22px 48px #0009}
+.work-card:hover .interface-shape{transform:translateY(-5px) rotate(-1deg) scale(1.035)}
+.scroll-progress{position:fixed;z-index:1000;top:0;left:0;width:100%;height:2px;background:transparent;pointer-events:none}
+.scroll-progress span{display:block;width:100%;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left center;will-change:transform}
+.cursor-ring{position:fixed;z-index:9998;left:0;top:0;width:24px;height:24px;border:1px solid #8eb2ff99;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:width .18s,height .18s,opacity .18s,border-color .18s;mix-blend-mode:screen}
+.cursor-ring.is-visible{opacity:.8}
+.cursor-ring.is-active{width:42px;height:42px;border-color:#a9c5ff}
+@media(hover:hover) and (pointer:fine){body, a, button{cursor:none}}
+@media(hover:none),(pointer:coarse){.cursor-ring{display:none}body,a,button{cursor:auto}}
+@media(prefers-reduced-motion:reduce){.availability i{animation:none}.work-preview:after{display:none}.work-card .browser,.work-card .interface-shape{transition:none}}
