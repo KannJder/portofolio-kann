@@ -192,3 +192,18 @@ body{background:#0b0c0f;color:var(--white)}
 .instagram-logo{color:#d88ac0}
 .tiktok-logo{color:#f1f3f7;filter:drop-shadow(2px 1px 0 #ef315b) drop-shadow(-2px -1px 0 #42d9e8)}
 @media(max-width:760px){.social-contact{margin:24px auto 38px}}
+
+
+/* Compact social links + restore the hanging portrait motion */
+.social-contact{gap:9px;margin:24px auto 42px}
+.social-card{padding:11px 13px;gap:10px;border-radius:2px}
+.social-symbol{width:29px;height:29px;flex-basis:29px}
+.social-symbol svg{width:22px;height:22px}
+.social-info{gap:3px}
+.social-info small{font-size:8px}
+.social-info strong{font-size:11px}
+.social-arrow{font-size:14px}
+.hanging-photo{animation:sway 6s ease-in-out infinite!important;transform-origin:50% -10px!important}
+.hanging-photo:before{display:block!important;content:"";position:absolute;width:1px;height:115px;background:#686a70;left:50%;top:-110px}
+.photo-pin{display:block!important;position:absolute;top:-116px;left:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px #438dff88;z-index:2}
+@media(max-width:760px){.social-contact{grid-template-columns:1fr;gap:7px;margin:20px auto 30px}.social-card{padding:9px 11px}.social-symbol{width:27px;height:27px;flex-basis:27px}}
