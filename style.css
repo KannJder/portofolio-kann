@@ -86,3 +86,35 @@
     transform: none;
   }
 }
+
+
+/* Branded loading intro on each fresh page visit */
+.page-intro {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; background: #08090c; color: #f4f4f5;
+  animation: intro-away .65s cubic-bezier(.7,0,.2,1) 1.05s forwards;
+  pointer-events: none;
+}
+.page-intro span {
+  font: 800 clamp(42px, 8vw, 64px)/1 var(--sans);
+  letter-spacing: -.09em;
+  animation: intro-mark .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.page-intro span::after { content: ""; display: inline-block; width: .12em; height: .12em; margin-left: .04em; background: var(--blue); }
+.page-intro i {
+  display: block; width: 92px; height: 2px; overflow: hidden; background: #292b31;
+  position: relative;
+}
+.page-intro i::after {
+  content: ""; position: absolute; inset: 0; background: var(--blue);
+  transform: scaleX(0); transform-origin: left;
+  animation: intro-progress .85s cubic-bezier(.6,0,.3,1) .12s forwards;
+}
+@keyframes intro-mark { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes intro-progress { to { transform: scaleX(1); } }
+@keyframes intro-away { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+ .page-intro { display: none; animation: none; }
+ .page-intro i::after { animation: none; transform: scaleX(1); }
+}
