@@ -171,3 +171,15 @@ body{background:#0b0c0f;color:var(--white)}
 .contact-form button{background:#dfe7f5;border-radius:2px}
 @media(max-width:760px){.hero{min-height:auto;padding:24px 22px}.hero-main{margin:55px auto 28px}.portrait-stage{height:300px;margin-top:24px}.hanging-photo{width:185px;height:250px}.section{padding:75px 22px}.about-layout{padding:58px 0 25px;gap:28px}.portfolio-heading{padding:60px 0 28px}.work-preview{height:240px}.contact-layout{gap:28px;padding:60px 0}}
 @media(max-width:560px){.hero h1{font-size:clamp(70px,16vw,94px)}.tabs{gap:24px}.tab{font-size:10px}}
+
+
+/* Social contact details */
+.social-contact{max-width:1180px;margin:0 auto 58px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.social-card{min-width:0;display:flex;align-items:center;gap:15px;padding:19px 18px;background:linear-gradient(145deg,#141922,#101318);border:1px solid #2b3340;border-radius:3px;color:var(--white);text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+.social-card:hover{border-color:#6b9cff;transform:translateY(-3px);background:#151c28}
+.social-symbol{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #526b94;border-radius:50%;color:#9bbaff;font:500 11px "DM Mono",monospace;letter-spacing:-.04em}
+.social-info{display:grid;gap:6px;min-width:0}
+.social-info small{font:9px "DM Mono",monospace;letter-spacing:.1em;color:#818b9b}
+.social-info strong{font:600 13px "Manrope",sans-serif;overflow-wrap:anywhere}
+.social-arrow{margin-left:auto;color:#8eafff;font-size:17px}
+@media(max-width:760px){.social-contact{grid-template-columns:1fr;margin-bottom:42px;gap:10px}.social-card{padding:15px}}
