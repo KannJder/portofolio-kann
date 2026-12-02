@@ -306,3 +306,47 @@ body{background:#0b0c0f;color:var(--white)}
 .shortcut-dialog>p{font-size:11px;line-height:1.7;color:#8995a7;margin:20px 0 0}
 @media(max-width:560px){.local-clock{font-size:7px}.sound-visualizer{padding:0 3px}.visit-counter{display:none}.back-to-top{right:15px;bottom:15px;width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.sound-visualizer i{animation:none}.back-to-top{transition:none}}
+
+
+/* Extra portfolio widgets */
+.accessory-section{background:#0d1016}
+.accessory-heading{max-width:1180px;margin:58px auto 34px;display:flex;align-items:end;justify-content:space-between;gap:28px}
+.accessory-heading h2{font-size:clamp(48px,7vw,84px);line-height:.94;letter-spacing:-.08em;margin:14px 0 0}
+.accessory-heading h2 span,.accessory-card h3 span{color:var(--blue)}
+.accessory-heading>.muted{max-width:260px}
+.accessory-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.accessory-card{min-height:245px;padding:22px;border:1px solid #2d3542;background:linear-gradient(145deg,#141a23,#101319);position:relative;overflow:hidden}
+.accessory-card-top{display:flex;justify-content:space-between;align-items:center}
+.accessory-index,.accessory-label,.status-foot,.business-role{font:8px var(--mono);letter-spacing:.12em;color:#8997ac}
+.accessory-label{margin:34px 0 8px;color:#a7b5ca}
+.accessory-card h3{font-size:clamp(27px,4vw,40px);line-height:.98;letter-spacing:-.065em;margin:0}
+.accessory-description{max-width:300px;font-size:11px;line-height:1.8;color:#9aa5b6;margin:14px 0}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#80c99b;box-shadow:0 0 12px #80c99b88;animation:statusPulse 1.8s infinite}
+@keyframes statusPulse{50%{opacity:.4;box-shadow:0 0 3px #80c99b}}
+.status-foot{position:absolute;bottom:20px;left:22px;right:22px;padding-top:12px;border-top:1px solid #303b4c;display:flex;justify-content:space-between}
+.status-foot span:last-child{color:#9bbaff}
+.weather-symbol{font-size:22px;color:#a9c7ff}
+.weather-search{display:flex;gap:8px;margin-top:24px;max-width:280px}
+.weather-search input{min-width:0;flex:1;background:#0b1018;border:1px solid #35445b;color:#e9f0fc;padding:10px 12px;font:10px var(--mono);outline:none}
+.weather-search button{width:38px;border:1px solid #526b91;background:#1a2638;color:#c9dcff;cursor:pointer}
+.weather-result{display:flex;align-items:center;gap:13px;margin-top:15px}
+.weather-result strong{font-size:38px;letter-spacing:-.07em}
+.weather-result span{font-size:11px;color:#aab6c8}
+.weather-place{display:block;margin-top:8px;font:8px var(--mono);letter-spacing:.08em;color:#7f8da2}
+.business-card-content{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.business-card-content h3{font-size:32px}
+.business-role{margin:9px 0 14px}
+.business-qr{width:100px;height:100px;padding:5px;background:#fff;object-fit:contain}
+.copy-contact{border:1px solid #526b91;background:#182438;color:#dce8ff;padding:9px 11px;font:8px var(--mono);letter-spacing:.08em;cursor:pointer}
+.copy-contact span{color:#9bbaff;margin-left:12px}
+.copy-feedback{display:block;min-height:13px;margin-top:6px;font:8px var(--mono);color:#9bbaff}
+.card-mark,.activity-mark{font:18px var(--mono);color:#9bbaff}
+.activity-card h3{margin-top:26px}
+.activity-list{margin-top:20px;display:grid;gap:13px}
+.activity-list>div{display:flex;align-items:flex-start;gap:11px}
+.activity-list i{width:6px;height:6px;border-radius:50%;background:#8fb2ff;margin-top:5px;box-shadow:0 0 9px #8fb2ff66}
+.activity-list span{display:grid;gap:4px}
+.activity-list b{font-size:11px;font-weight:600;color:#e1e8f3}
+.activity-list small{font:8px var(--mono);color:#8794a8}
+@media(max-width:760px){.accessory-heading{display:block;margin:48px auto 28px}.accessory-heading>.muted{margin-top:17px}.accessory-grid{grid-template-columns:1fr}.accessory-card{min-height:225px}.business-card-content h3{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
