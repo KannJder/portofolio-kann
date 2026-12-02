@@ -51,3 +51,38 @@
 .photo-image { overflow: hidden; }
 .photo-image:before { display: none; }
 .profile-photo { position: absolute; inset: 12px 12px 32px; width: calc(100% - 24px); height: calc(100% - 44px); object-fit: cover; object-position: center 38%; display: block; filter: saturate(.82) contrast(1.03); }
+
+
+/* Page entrance — subtle editorial reveal */
+.js .topbar,
+.js .hero-meta,
+.js .hero-copy .kicker,
+.js .hero-copy h1,
+.js .hero-desc,
+.js .hero-copy .text-link,
+.js .portrait-stage,
+.js .hero-bottom {
+  opacity: 0;
+  animation: page-enter .85s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.js .topbar { animation-delay: .04s; }
+.js .hero-meta { animation-delay: .12s; }
+.js .hero-copy .kicker { animation-delay: .22s; }
+.js .hero-copy h1 { animation-delay: .32s; }
+.js .hero-desc { animation-delay: .43s; }
+.js .hero-copy .text-link { animation-delay: .52s; }
+.js .portrait-stage { animation-delay: .38s; }
+.js .hero-bottom { animation-delay: .62s; }
+@keyframes page-enter {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .topbar, .js .hero-meta, .js .hero-copy .kicker,
+  .js .hero-copy h1, .js .hero-desc, .js .hero-copy .text-link,
+  .js .portrait-stage, .js .hero-bottom {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
