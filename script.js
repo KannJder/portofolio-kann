@@ -91,24 +91,6 @@ document.querySelectorAll('.work-card').forEach((card,index)=>{
 });
 projectModal?.querySelectorAll('[data-modal-close]').forEach(el=>el.addEventListener('click',closeProjectModal));
 
-// Local-only soundtrack player. Audio is selected from the visitor's own device.
-const audioFile=document.querySelector('#audio-file');
-const audio=document.querySelector('#portfolio-audio');
-const audioToggle=document.querySelector('#audio-toggle');
-const audioName=document.querySelector('#audio-name');
-let audioObjectUrl='';
-audioFile?.addEventListener('change',()=>{
-  const file=audioFile.files?.[0];if(!file)return;
-  if(audioObjectUrl)URL.revokeObjectURL(audioObjectUrl);
-  audioObjectUrl=URL.createObjectURL(file);audio.src=audioObjectUrl;audioName.textContent=file.name;
-  audioToggle.disabled=false;audioToggle.textContent='▶';audio.load();
-});
-audioToggle?.addEventListener('click',async()=>{
-  if(audio.paused){try{await audio.play();audioToggle.textContent='Ⅱ';audioToggle.setAttribute('aria-label','Jeda audio');}catch{audioName.textContent='File audio tidak dapat diputar';}}
-  else{audio.pause();audioToggle.textContent='▶';audioToggle.setAttribute('aria-label','Putar audio');}
-});
-audio?.addEventListener('ended',()=>{audioToggle.textContent='▶';audioToggle.setAttribute('aria-label','Putar audio');});
-
 // Command palette: Ctrl/Command + K, filter, then jump to a section.
 const palette=document.querySelector('#command-palette');
 const paletteInput=document.querySelector('#palette-input');
