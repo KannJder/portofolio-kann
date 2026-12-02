@@ -44,3 +44,84 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.ma
     if(!event.relatedTarget)cursor.classList.remove('is-visible','is-active');
   });
 }
+
+
+// Interactive terminal: harmless portfolio navigation shortcuts.
+const terminalForm=document.querySelector('#terminal-form');
+const terminalInput=document.querySelector('#terminal-input');
+const terminalOutput=document.querySelector('#terminal-output');
+const terminalClear=document.querySelector('#terminal-clear');
+const terminalCommands={
+  help:'Perintah: help, about, projects, skills, contact, clear.',
+  about:'Saya Arkan Syahlevi, kreator yang tertarik pada teknologi dan pengembangan web.',
+  projects:'Project: Personal Portfolio dan DarkHollow. Buka bagian Portfolio untuk melihat detail.',
+  skills:'Fokus: HTML, CSS, JavaScript, Responsive Design, serta Git & GitHub.',
+  contact:'Kamu bisa menghubungi saya melalui WhatsApp, Instagram, atau TikTok di bagian Contact.'
+};
+terminalForm?.addEventListener('submit',event=>{
+  event.preventDefault();
+  const command=terminalInput.value.trim().toLowerCase();
+  if(!command)return;
+  const line=document.createElement('p');line.innerHTML='<span style="color:#8fb2ff">visitor@arkan:~$</span> '+command.replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+  terminalOutput.append(line);
+  if(command==='clear'){terminalOutput.innerHTML='';}
+  else{const response=document.createElement('p');response.textContent=terminalCommands[command]||'Perintah tidak ditemukan. Ketik help untuk bantuan.';terminalOutput.append(response);}
+  terminalInput.value='';terminalOutput.scrollTop=terminalOutput.scrollHeight;
+});
+terminalClear?.addEventListener('click',()=>{terminalOutput.innerHTML='';terminalInput.focus();});
+
+// Project cards open a compact detail dialog; external project links remain clickable.
+const projectModal=document.querySelector('#project-modal');
+const closeProjectModal=()=>{projectModal?.classList.remove('is-open');projectModal?.setAttribute('aria-hidden','true');};
+document.querySelectorAll('.work-card').forEach((card,index)=>{
+  card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Lihat detail '+(index===0?'Personal Portfolio':'DarkHollow'));
+  const open=()=>{
+    const title=card.querySelector('h3')?.textContent||'Project';
+    const description=card.querySelector('.work-details p')?.textContent||'';
+    const link=card.querySelector('a.project-open')?.href||location.href;
+    document.querySelector('#project-modal-title').textContent=title;
+    document.querySelector('#project-modal-description').textContent=description;
+    document.querySelector('#project-modal-category').textContent=card.querySelector('.category')?.textContent||'PROJECT DETAILS';
+    const action=document.querySelector('#project-modal-link');action.href=link;action.style.display=card.querySelector('a.project-open')?'inline-flex':'none';
+    projectModal.classList.add('is-open');projectModal.setAttribute('aria-hidden','false');
+    projectModal.querySelector('.modal-close').focus();
+  };
+  card.addEventListener('click',event=>{if(event.target.closest('a'))return;open();});
+  card.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target===card){event.preventDefault();open();}});
+});
+projectModal?.querySelectorAll('[data-modal-close]').forEach(el=>el.addEventListener('click',closeProjectModal));
+
+// Local-only soundtrack player. Audio is selected from the visitor's own device.
+const audioFile=document.querySelector('#audio-file');
+const audio=document.querySelector('#portfolio-audio');
+const audioToggle=document.querySelector('#audio-toggle');
+const audioName=document.querySelector('#audio-name');
+let audioObjectUrl='';
+audioFile?.addEventListener('change',()=>{
+  const file=audioFile.files?.[0];if(!file)return;
+  if(audioObjectUrl)URL.revokeObjectURL(audioObjectUrl);
+  audioObjectUrl=URL.createObjectURL(file);audio.src=audioObjectUrl;audioName.textContent=file.name;
+  audioToggle.disabled=false;audioToggle.textContent='▶';audio.load();
+});
+audioToggle?.addEventListener('click',async()=>{
+  if(audio.paused){try{await audio.play();audioToggle.textContent='Ⅱ';audioToggle.setAttribute('aria-label','Jeda audio');}catch{audioName.textContent='File audio tidak dapat diputar';}}
+  else{audio.pause();audioToggle.textContent='▶';audioToggle.setAttribute('aria-label','Putar audio');}
+});
+audio?.addEventListener('ended',()=>{audioToggle.textContent='▶';audioToggle.setAttribute('aria-label','Putar audio');});
+
+// Command palette: Ctrl/Command + K, filter, then jump to a section.
+const palette=document.querySelector('#command-palette');
+const paletteInput=document.querySelector('#palette-input');
+const paletteResults=document.querySelector('#palette-results');
+const closePalette=()=>{palette?.classList.remove('is-open');palette?.setAttribute('aria-hidden','true');};
+const openPalette=()=>{palette?.classList.add('is-open');palette?.setAttribute('aria-hidden','false');paletteInput.value='';paletteResults.querySelectorAll('button').forEach(button=>button.hidden=false);paletteInput.focus();};
+document.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openPalette();}
+  if(event.key==='Escape'){closePalette();closeProjectModal();}
+});
+paletteInput?.addEventListener('input',()=>{
+  const query=paletteInput.value.toLowerCase().trim();
+  paletteResults.querySelectorAll('button').forEach(button=>button.hidden=!button.textContent.toLowerCase().includes(query));
+});
+paletteResults?.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{document.querySelector(button.dataset.go)?.scrollIntoView({behavior:'smooth'});closePalette();}));
+palette?.querySelectorAll('[data-palette-close]').forEach(el=>el.addEventListener('click',closePalette));
