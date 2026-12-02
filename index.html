@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261202-motionfix1">
+<link rel="stylesheet" href="style.css?v=20261202-features1">
 </head>
 <body>
 <div class="page-intro" aria-hidden="true"><span>AS.</span><i></i></div>
@@ -18,7 +18,7 @@
 <header class="topbar">
   <a class="wordmark" href="#home">AS<span>.</span></a>
   <nav class="nav" aria-label="Navigasi utama">
-    <a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </nav>
   <a class="availability" href="#contact"><i></i> AVAILABLE FOR PROJECTS <span>↗</span></a>
   <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span></button>
@@ -55,6 +55,24 @@
     <div class="stat"><strong>24<span>/7</span></strong><small>ALWAYS LEARNING</small></div>
   </div>
 </section>
+<section class="skills-section section" id="skills">
+  <div class="section-head"><span>02 / WHAT I USE</span><i></i><span>SKILLS</span></div>
+  <div class="skills-heading"><div><p class="eyebrow">TOOLS & EXPERTISE</p><h2>Built with<br><span>curiosity.</span></h2></div><p class="muted">Hal-hal yang sedang saya pelajari dan gunakan untuk membangun pengalaman web.</p></div>
+  <div class="skills-list">
+    <div class="skill-row"><span>01</span><div><b>HTML & CSS</b><small>LAYOUT / VISUAL DESIGN</small></div><em>CORE</em></div>
+    <div class="skill-row"><span>02</span><div><b>JavaScript</b><small>INTERACTION / LOGIC</small></div><em>LEARNING</em></div>
+    <div class="skill-row"><span>03</span><div><b>Responsive Design</b><small>MOBILE-FIRST / ACCESSIBILITY</small></div><em>CORE</em></div>
+    <div class="skill-row"><span>04</span><div><b>Git & GitHub</b><small>VERSION CONTROL / DEPLOYMENT</small></div><em>TOOLS</em></div>
+  </div>
+</section>
+<section class="terminal-section section" id="terminal">
+  <div class="section-head"><span>03 / QUICK ACCESS</span><i></i><span>INTERACTIVE TERMINAL</span></div>
+  <div class="terminal-window">
+    <div class="terminal-bar"><span><i></i><i></i><i></i></span><small>arkan@portfolio: ~</small><button type="button" id="terminal-clear">CLEAR</button></div>
+    <div class="terminal-output" id="terminal-output" aria-live="polite"><p>Welcome. Ketik <b>help</b> untuk melihat perintah yang tersedia.</p></div>
+    <form class="terminal-form" id="terminal-form"><label for="terminal-input">visitor@arkan:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" placeholder="ketik perintah..." aria-label="Perintah terminal"><button type="submit" aria-label="Jalankan perintah">↵</button></form>
+  </div>
+</section>
 <section class="portfolio section" id="portfolio">
   <div class="section-head"><span>02 / MY SPACE</span><i></i><span>SELECTED CONTENT</span></div>
   <div class="portfolio-heading"><div><p class="eyebrow">APA YANG SAYA KERJAKAN</p><h2>Selected<br><span>Projects.</span></h2></div><p class="muted heading-note">Beberapa project yang pernah dan sedang saya kembangkan.</p></div>
@@ -86,7 +104,7 @@
 </section>
 <section class="contact section" id="contact">
   <div class="section-head"><span>03 / GET IN TOUCH</span><i></i><span>CONTACT</span></div>
-  <div class="social-contact" aria-label="Kontak dan media sosial">
+  <div class="mini-player" id="mini-player"><div class="player-copy"><span class="player-dot"></span><div><b>YOUR SOUNDTRACK</b><small id="audio-name">Pilih audio dari perangkat</small></div></div><input id="audio-file" type="file" accept="audio/*" aria-label="Pilih file audio"><audio id="portfolio-audio" preload="none"></audio><button type="button" id="audio-toggle" disabled aria-label="Putar audio">▶</button></div><div class="social-contact" aria-label="Kontak dan media sosial">
     <a class="social-card" href="https://wa.me/62881012661024" target="_blank" rel="noopener noreferrer"><span class="social-symbol whatsapp-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.2-.4v-.4c-.1-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.3 1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8s1.7-.7 1.9-1.3.2-1.2.2-1.3-.2-.3-.5-.4Z"/></svg></span><span class="social-info"><small>WHATSAPP / PHONE</small><strong>0881 0126 61024</strong></span><span class="social-arrow">↗</span></a>
     <a class="social-card" href="https://instagram.com/kannjder" target="_blank" rel="noopener noreferrer"><span class="social-symbol instagram-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.1A2.9 2.9 0 0 0 4.1 7v10A2.9 2.9 0 0 0 7 19.9h10a2.9 2.9 0 0 0 2.9-2.9V7A2.9 2.9 0 0 0 17 4.1H7Zm5 3.1a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2.1a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm5.1-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg></span><span class="social-info"><small>INSTAGRAM</small><strong>@kannjder</strong></span><span class="social-arrow">↗</span></a>
     <a class="social-card" href="https://tiktok.com/@kannpruy" target="_blank" rel="noopener noreferrer"><span class="social-symbol tiktok-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.4v9.1a6.1 6.1 0 1 1-5.3-6.1v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.1 1.8 3.8 4.2 4.1v1.1Z"/></svg></span><span class="social-info"><small>TIKTOK</small><strong>@kannpruy</strong></span><span class="social-arrow">↗</span></a>
@@ -101,7 +119,9 @@
   </div>
   <footer><a class="wordmark" href="#home">AS<span>.</span></a><span>© 2026 ARKAN SYAHLEVI</span><a href="#home">BACK TO TOP ↑</a></footer>
 </section>
-</main>
+</main><div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><div class="modal-backdrop" data-modal-close></div><div class="modal-panel"><button class="modal-close" type="button" data-modal-close aria-label="Tutup">×</button><span class="category" id="project-modal-category">PROJECT DETAILS</span><h2 id="project-modal-title">Project</h2><p id="project-modal-description"></p><div class="modal-meta"><span>ROLE <b>DESIGN & DEVELOPMENT</b></span><span>STATUS <b>PERSONAL PROJECT</b></span></div><a id="project-modal-link" class="outline-link" href="#" target="_blank" rel="noopener noreferrer">VISIT PROJECT <span>↗</span></a></div></div>
+<div class="command-palette" id="command-palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palette-backdrop" data-palette-close></div><div class="palette-panel"><div class="palette-search"><span>⌕</span><input id="palette-input" placeholder="Cari halaman atau aksi..." autocomplete="off"><kbd>ESC</kbd></div><div class="palette-results" id="palette-results"><button type="button" data-go="#home"><span>Beranda</span><small>GO TO HOME</small></button><button type="button" data-go="#about"><span>Tentang saya</span><small>ABOUT</small></button><button type="button" data-go="#portfolio"><span>Projects</span><small>WORK</small></button><button type="button" data-go="#skills"><span>Skills</span><small>EXPERTISE</small></button><button type="button" data-go="#contact"><span>Kontak</span><small>CONTACT</small></button></div><div class="palette-hint">NAVIGASI CEPAT <span>CTRL / ⌘ + K</span></div></div></div>
+
 <script src="script.js"></script>
 </body>
 </html>
