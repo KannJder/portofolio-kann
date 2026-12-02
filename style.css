@@ -125,3 +125,49 @@
 .darkhollow-preview .interface-shape b { font-size: 72px; letter-spacing: -.12em; }
 .project-open { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 34px; border: 1px solid #383a42; border-radius: 50%; transition: background .2s, transform .2s, border-color .2s; }
 .project-open:hover { background: #438dff18; border-color: var(--blue); transform: translate(2px,-2px); }
+
+/* Modern editorial refinement */
+:root{--bg:#0b0c0f;--panel:#12151a;--white:#f1f2f4;--muted:#9ca2ad;--line:#292e38;--blue:#6b9cff}
+body{background:#0b0c0f;color:var(--white)}
+.grain{display:none}.page-intro{display:none!important}
+.topbar{height:76px;padding-inline:clamp(22px,7vw,112px);background:rgba(11,12,15,.94);backdrop-filter:blur(16px);border-color:#252932}
+.nav a{font:500 11px "Manrope",sans-serif;color:#a7aab2}.availability{border-radius:2px;font-size:9px}
+.hero{min-height:calc(100svh - 76px);padding:30px clamp(22px,7vw,112px) 24px;background:#0b0c0f}
+.hero:before{background:radial-gradient(ellipse at 78% 48%,#477bd51c,transparent 35%)}
+.hero-meta,.hero-bottom{font-size:9px;letter-spacing:.08em;color:#777d88}
+.hero-main{max-width:1240px;gap:5vw;margin:42px auto}
+.hero h1{font-size:clamp(78px,10.5vw,144px);font-weight:700;letter-spacing:-.085em;line-height:.88}
+.hero h1 span{-webkit-text-stroke:1px #b9bec8}.hero-desc{font-size:15px;line-height:1.8;color:#aeb3bd;max-width:390px}
+.portrait-stage{height:460px}.hanging-photo{width:250px;height:340px;transform:rotate(2deg);animation:none;filter:drop-shadow(0 28px 40px #0008)}
+.hanging-photo:before,.photo-pin{display:none}.photo-image{background:#171a20;padding:10px 10px 30px}
+.profile-photo{inset:10px 10px 30px;width:calc(100% - 20px);height:calc(100% - 40px);filter:saturate(.75) contrast(1.04)}
+.photo-caption{color:#343944}.stage-cross,.portrait-note,.stage-coordinate{display:none}
+.section{padding:105px clamp(22px,7vw,112px);border-color:#252932}
+.section-head{font-size:9px;letter-spacing:.08em;color:#9298a4}.section-head i{background:#343943;width:clamp(35px,7vw,100px)}
+.about-layout{max-width:1180px;gap:12%;padding:95px 0 30px}
+.about-title h2,.portfolio-heading h2,.contact h2{font-size:clamp(64px,8vw,112px);font-weight:650;letter-spacing:-.085em}
+.about-title h2 span,.portfolio-heading h2 span,.contact h2 span{color:var(--blue)}
+.role-tag{border:0;border-left:2px solid var(--blue);padding:5px 12px}
+.about-lead{font-size:clamp(21px,2.4vw,30px);line-height:1.45}.muted{font-size:13px;line-height:1.9;color:#9ca2ad}
+.stats,#panel-certificates,.tab[data-tab="certificates"]{display:none!important}
+.portfolio{background:#0e1014}.portfolio-heading{max-width:1180px;padding:88px 0 44px}
+.portfolio-heading h2 span{color:transparent;-webkit-text-stroke:1px #bfc4ce}
+.tabs{max-width:1180px;margin:0 auto 24px;padding:0;background:transparent;border:0;border-bottom:1px solid #30343d;border-radius:0;gap:28px}
+.tab{flex:0 0 auto;padding:14px 0;border-radius:0;color:#898f9b;font-size:11px}
+.tab.active{background:transparent;color:#f2f3f5;border-bottom:2px solid var(--blue)}
+.tab-panel{max-width:1180px;gap:22px}
+.work-card{background:#12151a;border:1px solid #292e38;border-radius:3px;transition:border-color .25s,transform .25s}
+.work-card:hover{transform:translateY(-3px);border-color:#56647d}
+.work-preview{height:300px}.preview-one{background:linear-gradient(145deg,#202632,#11151c)}
+.browser{border-color:#4d5665;background:#0c1016;transform:rotate(-1deg)}
+.preview-two{background:linear-gradient(145deg,#1b2230,#101319)}.interface-shape{border-color:#4e596c;background:#111720}
+.work-details{padding:22px}.category{color:#8eafff}.work-details h3{font-size:19px;font-weight:600}
+.work-details p{font-size:12px;line-height:1.75;color:#9ca2ad}
+.stack-panel{background:transparent;border:0;border-top:1px solid #30343d;border-radius:0;padding:0}
+.tech-item{padding:22px 4px;border-color:#30343d}
+.contact{background:#0b0c0f}.contact-layout{max-width:1180px;padding:85px 0}
+.contact-form{background:#111419;border:1px solid #2c323d;border-radius:3px}
+.contact-form input,.contact-form textarea{background:#0c0f14;border:1px solid #343a45;border-radius:2px}
+.contact-form button{background:#dfe7f5;border-radius:2px}
+@media(max-width:760px){.hero{min-height:auto;padding:24px 22px}.hero-main{margin:55px auto 28px}.portrait-stage{height:300px;margin-top:24px}.hanging-photo{width:185px;height:250px}.section{padding:75px 22px}.about-layout{padding:58px 0 25px;gap:28px}.portfolio-heading{padding:60px 0 28px}.work-preview{height:240px}.contact-layout{gap:28px;padding:60px 0}}
+@media(max-width:560px){.hero h1{font-size:clamp(70px,16vw,94px)}.tabs{gap:24px}.tab{font-size:10px}}
