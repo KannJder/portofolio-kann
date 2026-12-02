@@ -147,3 +147,44 @@ document.querySelector('#shortcut-help-close')?.addEventListener('click',()=>sho
 shortcutDialog?.addEventListener('click',event=>{
   if(event.target===shortcutDialog)shortcutDialog.close();
 });
+
+
+// Weather widget: city search via Open-Meteo (no API key required).
+const weatherForm=document.querySelector('#weather-form');
+const weatherCity=document.querySelector('#weather-city');
+const weatherResult=document.querySelector('#weather-result');
+const weatherPlace=document.querySelector('#weather-place');
+const weatherSymbol=document.querySelector('#weather-symbol');
+const weatherDescriptions={0:['Cerah','☀'],1:['Cerah berawan','🌤'],2:['Berawan sebagian','⛅'],3:['Berawan','☁'],45:['Berkabut','≋'],48:['Kabut tebal','≋'],51:['Gerimis ringan','☂'],53:['Gerimis','☂'],55:['Gerimis lebat','☂'],61:['Hujan ringan','☂'],63:['Hujan','☂'],65:['Hujan lebat','☂'],71:['Salju ringan','❄'],73:['Salju','❄'],75:['Salju lebat','❄'],80:['Hujan lokal','☂'],81:['Hujan','☂'],82:['Hujan lebat','☂'],95:['Badai petir','ϟ']};
+async function loadWeather(city){
+  if(!weatherResult||!weatherPlace)return;
+  weatherResult.innerHTML='<strong>--°</strong><span>Mencari cuaca...</span>';
+  weatherPlace.textContent='MENGAMBIL DATA LIVE...';
+  try{
+    const geoResponse=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=id&format=json');
+    if(!geoResponse.ok)throw new Error('Geocoding unavailable');
+    const geo=await geoResponse.json();
+    const place=geo.results?.[0];
+    if(!place)throw new Error('Kota tidak ditemukan');
+    const weatherResponse=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&current=temperature_2m,weather_code&timezone=auto');
+    if(!weatherResponse.ok)throw new Error('Weather unavailable');
+    const data=await weatherResponse.json();
+    const code=data.current.weather_code;
+    const description=weatherDescriptions[code]||['Kondisi terkini','◌'];
+    weatherResult.innerHTML='<strong>'+Math.round(data.current.temperature_2m)+'°C</strong><span>'+description[0]+'</span>';
+    weatherSymbol.textContent=description[1];
+    weatherPlace.textContent=place.name+(place.admin1?', '+place.admin1:'')+' · LIVE';
+  }catch(error){
+    weatherResult.innerHTML='<strong>—</strong><span>'+error.message+'</span>';
+    weatherPlace.textContent='COBA NAMA KOTA LAIN';
+  }
+}
+weatherForm?.addEventListener('submit',event=>{event.preventDefault();const city=weatherCity.value.trim();if(city)loadWeather(city);});
+if(weatherCity)loadWeather(weatherCity.value);
+
+// Digital business card email copy.
+document.querySelector('#copy-contact')?.addEventListener('click',async()=>{
+  const feedback=document.querySelector('#copy-feedback');
+  try{await navigator.clipboard.writeText('arkansyahlevi4@gmail.com');feedback.textContent='EMAIL COPIED';}
+  catch(error){feedback.textContent='Email: arkansyahlevi4@gmail.com';}
+});
