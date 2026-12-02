@@ -107,3 +107,43 @@ paletteInput?.addEventListener('input',()=>{
 });
 paletteResults?.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{document.querySelector(button.dataset.go)?.scrollIntoView({behavior:'smooth'});closePalette();}));
 palette?.querySelectorAll('[data-palette-close]').forEach(el=>el.addEventListener('click',closePalette));
+
+
+// Local WIB clock (updates on this device only).
+const localClock=document.querySelector('#local-clock');
+const updateLocalClock=()=>{
+  if(!localClock)return;
+  const now=new Date();
+  const time=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+  localClock.textContent='WIB '+time;
+};
+updateLocalClock();
+window.setInterval(updateLocalClock,1000);
+
+// A private, per-browser visit count; it is not a global visitor statistic.
+const visitCounter=document.querySelector('#visit-counter');
+if(visitCounter){
+  try{
+    const key='arkan_portfolio_local_visits';
+    const count=(Number(localStorage.getItem(key))||0)+1;
+    localStorage.setItem(key,String(count));
+    visitCounter.textContent='VISIT #'+count+' · THIS DEVICE';
+  }catch(error){
+    visitCounter.textContent='VISIT COUNTER UNAVAILABLE';
+  }
+}
+
+// Back-to-top helper.
+const backToTop=document.querySelector('#back-to-top');
+const updateBackToTop=()=>backToTop?.classList.toggle('is-visible',window.scrollY>420);
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+updateBackToTop();
+backToTop?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// A small, accessible keyboard shortcut guide.
+const shortcutDialog=document.querySelector('#shortcut-dialog');
+document.querySelector('#shortcut-help-open')?.addEventListener('click',()=>shortcutDialog?.showModal());
+document.querySelector('#shortcut-help-close')?.addEventListener('click',()=>shortcutDialog?.close());
+shortcutDialog?.addEventListener('click',event=>{
+  if(event.target===shortcutDialog)shortcutDialog.close();
+});
