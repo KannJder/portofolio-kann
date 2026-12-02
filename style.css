@@ -283,3 +283,26 @@ body{background:#0b0c0f;color:var(--white)}
 .spotify-heading>a{font:8px var(--mono);letter-spacing:.05em;color:#a9c7ff;white-space:nowrap}
 .spotify-embed{display:block;width:100%;height:352px;border:0;border-radius:10px;background:#121820}
 @media(max-width:560px){.spotify-player{padding:10px}.spotify-heading{gap:8px}.spotify-heading>a{font-size:7px}.spotify-embed{height:352px}}
+
+
+/* Useful extras: local clock, sound accent, visit note and navigation helpers */
+.local-clock{color:#a9c7ff!important;font:8px var(--mono);letter-spacing:.1em;white-space:nowrap}
+.sound-visualizer{height:25px;display:flex;align-items:center;gap:3px;margin-left:auto;padding:0 8px}
+.sound-visualizer i{display:block;width:3px;height:7px;border-radius:3px;background:#8fb2ff;animation:equalize .9s ease-in-out infinite alternate;transform-origin:center}
+.sound-visualizer i:nth-child(2){height:15px;animation-delay:-.25s}
+.sound-visualizer i:nth-child(3){height:21px;animation-delay:-.55s}
+.sound-visualizer i:nth-child(4){height:12px;animation-delay:-.15s}
+.sound-visualizer i:nth-child(5){height:17px;animation-delay:-.4s}
+@keyframes equalize{from{transform:scaleY(.35);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.visit-counter{font:8px var(--mono);letter-spacing:.07em;color:#8294b2}
+.back-to-top{position:fixed;right:24px;bottom:24px;z-index:1200;width:42px;height:42px;border:1px solid #526b91;background:#111a29;color:#c9dcff;font-size:20px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;cursor:pointer}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.shortcut-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,440px);padding:30px;background:#111720;color:#f4f4f2;border:1px solid #3a4659;box-shadow:0 30px 100px #000b}
+.shortcut-dialog::backdrop{background:#05070bdc;backdrop-filter:blur(8px)}
+.shortcut-dialog h2{font-size:clamp(28px,6vw,40px);letter-spacing:-.06em;margin:12px 0 22px}
+.shortcut-close{position:absolute;top:12px;right:16px;background:none;border:0;color:#c4d2e8;font-size:26px;cursor:pointer}
+.shortcut-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #303b4c;font-size:12px;color:#c4ccda}
+.shortcut-row kbd{white-space:nowrap;font:9px var(--mono);color:#a9c7ff;border:1px solid #3a4b65;padding:5px 7px}
+.shortcut-dialog>p{font-size:11px;line-height:1.7;color:#8995a7;margin:20px 0 0}
+@media(max-width:560px){.local-clock{font-size:7px}.sound-visualizer{padding:0 3px}.visit-counter{display:none}.back-to-top{right:15px;bottom:15px;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.sound-visualizer i{animation:none}.back-to-top{transition:none}}
