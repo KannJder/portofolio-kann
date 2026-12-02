@@ -183,3 +183,12 @@ body{background:#0b0c0f;color:var(--white)}
 .social-info strong{font:600 13px "Manrope",sans-serif;overflow-wrap:anywhere}
 .social-arrow{margin-left:auto;color:#8eafff;font-size:17px}
 @media(max-width:760px){.social-contact{grid-template-columns:1fr;margin-bottom:42px;gap:10px}.social-card{padding:15px}}
+
+/* Social links: real platform marks, positioned before the contact form */
+.social-contact{margin:34px auto 56px}
+.social-symbol{width:42px;height:42px;flex-basis:42px;border:0;border-radius:0;background:transparent}
+.social-symbol svg{display:block;width:29px;height:29px;fill:currentColor}
+.whatsapp-logo{color:#43d18a}
+.instagram-logo{color:#d88ac0}
+.tiktok-logo{color:#f1f3f7;filter:drop-shadow(2px 1px 0 #ef315b) drop-shadow(-2px -1px 0 #42d9e8)}
+@media(max-width:760px){.social-contact{margin:24px auto 38px}}
