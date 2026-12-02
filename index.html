@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261202-spotify1">
+<link rel="stylesheet" href="style.css?v=20261202-accessories1">
 </head>
 <body>
 <div class="page-intro" aria-hidden="true"><span>AS.</span><i></i></div>
@@ -18,7 +18,7 @@
 <header class="topbar">
   <a class="wordmark" href="#home">AS<span>.</span></a>
   <nav class="nav" aria-label="Navigasi utama">
-    <a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#skills">Skills</a><a href="#extras">Extras</a><a href="#contact">Contact</a>
   </nav>
   <a class="availability" href="#contact"><i></i> AVAILABLE FOR PROJECTS <span>↗</span></a>
   <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span></button>
@@ -42,6 +42,17 @@
     </div>
   </div>
   <div class="hero-bottom"><span>SCROLL TO DISCOVER</span><span class="scroll-track"><i></i></span><span class="local-clock" id="local-clock" aria-label="Waktu Indonesia Barat">WIB --:--:--</span></div>
+</section>
+</section>
+<section class="accessory-section section" id="extras">
+  <div class="section-head"><span>04 / SMALL DETAILS</span><i></i><span>EXTRAS</span></div>
+  <div class="accessory-heading"><div><p class="eyebrow">BEYOND THE PORTFOLIO</p><h2>Little things,<br><span>extra value.</span></h2></div><p class="muted">Beberapa fitur kecil yang bisa kamu jelajahi.</p></div>
+  <div class="accessory-grid">
+    <article class="accessory-card status-card"><div class="accessory-card-top"><span class="accessory-index">01 / STATUS</span><span class="live-dot"></span></div><p class="accessory-label">CURRENTLY</p><h3>Building &<br>learning<span>.</span></h3><p class="accessory-description">Sedang mengembangkan ide web dan mempelajari hal baru.</p><div class="status-foot"><span>OPEN TO CREATIVITY</span><span>✳</span></div></article>
+    <article class="accessory-card weather-card"><div class="accessory-card-top"><span class="accessory-index">02 / WEATHER</span><span class="weather-symbol" id="weather-symbol">◌</span></div><p class="accessory-label">LIVE WEATHER</p><form class="weather-search" id="weather-form"><input id="weather-city" value="Jakarta" aria-label="Nama kota" placeholder="Cari kota..."><button type="submit" aria-label="Cari cuaca">↗</button></form><div class="weather-result" id="weather-result" aria-live="polite"><strong>--°</strong><span>Memuat cuaca...</span></div><small class="weather-place" id="weather-place">OPEN-METEO · LIVE DATA</small></article>
+    <article class="accessory-card business-card"><div class="accessory-card-top"><span class="accessory-index">03 / DIGITAL CARD</span><span class="card-mark">AS.</span></div><div class="business-card-content"><div><p class="accessory-label">LET'S CONNECT</p><h3>Arkan<br>Syahlevi<span>.</span></h3><p class="business-role">WEB DEVELOPER</p><button class="copy-contact" id="copy-contact" type="button">COPY EMAIL <span>↗</span></button><small class="copy-feedback" id="copy-feedback" aria-live="polite"></small></div><img class="business-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=8&data=https%3A%2F%2Fkannjder.github.io%2Fportofolio-kann%2F" alt="QR code menuju portfolio Arkan"></div></article>
+    <article class="accessory-card activity-card"><div class="accessory-card-top"><span class="accessory-index">04 / RECENT ACTIVITY</span><span class="activity-mark">↗</span></div><h3>On the<br>workspace<span>.</span></h3><div class="activity-list"><div><i></i><span><b>Personal Portfolio</b><small>Ongoing · Website development</small></span></div><div><i></i><span><b>DarkHollow</b><small>Live · Web project</small></span></div><div><i></i><span><b>JavaScript</b><small>Learning · Interaction & logic</small></span></div></div></article>
+  </div>
 </section>
 <section class="about section" id="about">
   <div class="section-head"><span>01 / ABOUT ME</span><i></i><span>INTRODUCTION</span></div>
@@ -122,6 +133,6 @@
 </main><div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><div class="modal-backdrop" data-modal-close></div><div class="modal-panel"><button class="modal-close" type="button" data-modal-close aria-label="Tutup">×</button><span class="category" id="project-modal-category">PROJECT DETAILS</span><h2 id="project-modal-title">Project</h2><p id="project-modal-description"></p><div class="modal-meta"><span>ROLE <b>DESIGN & DEVELOPMENT</b></span><span>STATUS <b>PERSONAL PROJECT</b></span></div><a id="project-modal-link" class="outline-link" href="#" target="_blank" rel="noopener noreferrer">VISIT PROJECT <span>↗</span></a></div></div>
 <div class="command-palette" id="command-palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palette-backdrop" data-palette-close></div><div class="palette-panel"><div class="palette-search"><span>⌕</span><input id="palette-input" placeholder="Cari halaman atau aksi..." autocomplete="off"><kbd>ESC</kbd></div><div class="palette-results" id="palette-results"><button type="button" data-go="#home"><span>Beranda</span><small>GO TO HOME</small></button><button type="button" data-go="#about"><span>Tentang saya</span><small>ABOUT</small></button><button type="button" data-go="#portfolio"><span>Projects</span><small>WORK</small></button><button type="button" data-go="#skills"><span>Skills</span><small>EXPERTISE</small></button><button type="button" data-go="#contact"><span>Kontak</span><small>CONTACT</small></button></div><div class="palette-hint">NAVIGASI CEPAT <span>CTRL / ⌘ + K</span></div></div></div>
 
-<button class="back-to-top" id="back-to-top" type="button" aria-label="Kembali ke atas">↑</button><dialog class="shortcut-dialog" id="shortcut-dialog"><button class="shortcut-close" id="shortcut-help-close" type="button" aria-label="Tutup">×</button><span class="category">QUICK GUIDE</span><h2>Keyboard shortcuts.</h2><div class="shortcut-row"><span>Buka command palette</span><kbd>Ctrl / ⌘ + K</kbd></div><div class="shortcut-row"><span>Tutup panel</span><kbd>ESC</kbd></div><div class="shortcut-row"><span>Jalankan perintah terminal</span><kbd>ENTER</kbd></div><p>Shortcut bekerja saat halaman sedang aktif. Di perangkat mobile, gunakan tombol yang tersedia di layar.</p></dialog><script src="script.js?v=20261202-extras1"></script>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Kembali ke atas">↑</button><dialog class="shortcut-dialog" id="shortcut-dialog"><button class="shortcut-close" id="shortcut-help-close" type="button" aria-label="Tutup">×</button><span class="category">QUICK GUIDE</span><h2>Keyboard shortcuts.</h2><div class="shortcut-row"><span>Buka command palette</span><kbd>Ctrl / ⌘ + K</kbd></div><div class="shortcut-row"><span>Tutup panel</span><kbd>ESC</kbd></div><div class="shortcut-row"><span>Jalankan perintah terminal</span><kbd>ENTER</kbd></div><p>Shortcut bekerja saat halaman sedang aktif. Di perangkat mobile, gunakan tombol yang tersedia di layar.</p></dialog><script src="script.js?v=20261202-accessories1"></script>
 </body>
 </html>
