@@ -189,35 +189,3 @@ document.querySelector('#copy-contact')?.addEventListener('click',async()=>{
   catch(error){feedback.textContent='Email: arkansyahlevi4@gmail.com';}
 });
 
-
-// Drag the ID card (including its lanyard) on touchscreens and desktop.
-(()=>{
-  const card=document.querySelector('.hanging-photo');
-  if(!card)return;
-  let active=false,startX=0,startY=0,baseX=0,baseY=0,x=0,y=0;
-  card.style.setProperty('--drag-x','0px');
-  card.style.setProperty('--drag-y','0px');
-  card.setAttribute('role','img');
-  card.setAttribute('aria-label','Kartu identitas Arkan. Geser untuk memindahkan kartu.');
-  card.addEventListener('pointerdown',event=>{
-    if(event.button!==undefined&&event.button!==0)return;
-    active=true;startX=event.clientX;startY=event.clientY;baseX=x;baseY=y;
-    card.classList.add('is-dragging');
-    card.setPointerCapture?.(event.pointerId);
-    event.preventDefault();
-  });
-  card.addEventListener('pointermove',event=>{
-    if(!active)return;
-    x=Math.max(-150,Math.min(150,baseX+event.clientX-startX));
-    y=Math.max(-110,Math.min(180,baseY+event.clientY-startY));
-    card.style.setProperty('--drag-x',x+'px');
-    card.style.setProperty('--drag-y',y+'px');
-  });
-  const stop=event=>{
-    if(!active)return;
-    active=false;card.classList.remove('is-dragging');
-    if(event.pointerId!==undefined&&card.hasPointerCapture?.(event.pointerId))card.releasePointerCapture(event.pointerId);
-  };
-  card.addEventListener('pointerup',stop);
-  card.addEventListener('pointercancel',stop);
-})();
