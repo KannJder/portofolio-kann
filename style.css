@@ -350,3 +350,65 @@ body{background:#0b0c0f;color:var(--white)}
 .activity-list small{font:8px var(--mono);color:#8794a8}
 @media(max-width:760px){.accessory-heading{display:block;margin:48px auto 28px}.accessory-heading>.muted{margin-top:17px}.accessory-grid{grid-template-columns:1fr}.accessory-card{min-height:225px}.business-card-content h3{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
+
+
+/* Hanging profile ID card */
+.portrait-stage{perspective:900px}
+.hanging-photo{
+  width:224px;height:316px;
+  transform:rotate(4deg);
+  transform-origin:50% -12px;
+  filter:drop-shadow(0 24px 32px #0009);
+  animation:id-card-sway 6s ease-in-out infinite!important;
+}
+@keyframes id-card-sway{
+  0%,100%{transform:rotate(4deg) translateY(0)}
+  50%{transform:rotate(-2deg) translateY(3px)}
+}
+.hanging-photo:before{
+  width:14px;height:118px;top:-112px;left:calc(50% - 7px);
+  background:linear-gradient(90deg,#253b5d,#527fbd 48%,#1b2d49);
+  border:1px solid #6786b3;border-bottom:0;border-radius:5px 5px 0 0;
+  box-shadow:0 0 18px #438dff22;
+}
+.photo-pin{
+  top:-119px;left:calc(50% - 6px);width:12px;height:12px;
+  border:2px solid #a9c7ff;background:#315a91;
+  box-shadow:0 0 14px #438dff99;z-index:3;
+}
+.photo-image{
+  height:100%;padding:42px 13px 62px;
+  display:block;overflow:hidden;
+  border:1px solid #7187a7;border-radius:13px;
+  background:linear-gradient(155deg,#e8edf5 0%,#cbd5e4 100%);
+  box-shadow:inset 0 0 0 4px #ffffff55;
+}
+.photo-image:before{display:none!important}
+.photo-image:after{
+  content:"PERSONAL ID  /  001";
+  position:absolute;top:15px;left:14px;right:14px;
+  padding-bottom:9px;border-bottom:1px solid #aab7ca;
+  color:#34445d;font:8px var(--mono);letter-spacing:.14em;
+}
+.profile-photo{
+  inset:42px 13px 62px;width:calc(100% - 26px);
+  height:calc(100% - 104px);
+  object-fit:cover;object-position:center 35%;
+  border-radius:5px;filter:saturate(.9) contrast(1.04);
+}
+.photo-caption{
+  bottom:25px;left:14px;right:14px;
+  text-align:left;color:#172338;
+  font:700 12px var(--sans);letter-spacing:.04em;
+}
+.photo-caption:after{
+  content:"WEB DEVELOPER  •  INDONESIA";
+  display:block;margin-top:5px;
+  color:#536783;font:7px var(--mono);letter-spacing:.08em;
+}
+@media(max-width:760px){
+  .hanging-photo{width:198px;height:280px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hanging-photo{animation:none!important;transform:rotate(2deg)}
+}
