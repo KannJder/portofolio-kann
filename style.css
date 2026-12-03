@@ -412,3 +412,41 @@ body{background:#0b0c0f;color:var(--white)}
 @media(prefers-reduced-motion:reduce){
   .hanging-photo{animation:none!important;transform:rotate(2deg)}
 }
+
+
+/* Premium woven lanyard and metal ID-card clasp */
+.hanging-photo{isolation:isolate}
+.hanging-photo:before{
+  content:"ARKAN  •  ID";
+  position:absolute;z-index:2;
+  width:27px;height:126px;top:-121px;left:calc(50% - 13.5px);
+  display:flex;align-items:center;justify-content:flex-start;
+  padding-top:10px;writing-mode:vertical-rl;
+  color:#dceaff;font:600 7px var(--mono);letter-spacing:.16em;
+  background:
+    repeating-linear-gradient(135deg,#ffffff13 0 2px,transparent 2px 5px),
+    linear-gradient(90deg,#142b4c 0%,#315f9d 22%,#4d83c7 50%,#234875 78%,#132947 100%);
+  border:1px solid #789bc8;border-bottom:0;
+  border-radius:5px 5px 2px 2px;
+  box-shadow:inset 2px 0 0 #a8c9f2aa,inset -2px 0 0 #091a32aa,0 3px 9px #0006;
+  transform:rotate(1deg);
+}
+.hanging-photo:after{
+  content:"";
+  position:absolute;z-index:5;
+  top:-5px;left:calc(50% - 17px);
+  width:34px;height:17px;
+  border:2px solid #aab5c5;border-radius:4px;
+  background:linear-gradient(180deg,#e5ebf4,#7c8da5 48%,#dce4ef);
+  box-shadow:0 2px 5px #0007,inset 0 0 0 2px #ffffff55;
+}
+.photo-pin{
+  top:-130px;left:calc(50% - 6px);
+  width:12px;height:12px;border:2px solid #d6e5fa;
+  background:radial-gradient(circle at 35% 30%,#e7f1ff,#527aa9 55%,#1a2d48);
+  box-shadow:0 0 12px #438dff77,0 1px 3px #0009;
+}
+@media(max-width:760px){
+  .hanging-photo:before{height:116px;top:-111px;width:25px;left:calc(50% - 12.5px)}
+  .photo-pin{top:-120px}
+}
