@@ -189,3 +189,38 @@ document.querySelector('#copy-contact')?.addEventListener('click',async()=>{
   catch(error){feedback.textContent='Email: arkansyahlevi4@gmail.com';}
 });
 
+// Touch/mouse interaction for the hanging ID card.
+(() => {
+  const card = document.querySelector('.hanging-photo');
+  if (!card) return;
+  let startX = 0;
+  let baseAngle = 0;
+  let dragging = false;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  card.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragging = true;
+    startX = event.clientX;
+    baseAngle = 0;
+    card.classList.add('is-dragging');
+    card.style.animation = 'none';
+    card.style.transform = 'rotate(0deg)';
+    card.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  card.addEventListener('pointermove', event => {
+    if (!dragging) return;
+    const angle = clamp((event.clientX - startX) * 0.32, -32, 32);
+    card.style.transform = 'rotate(' + angle + 'deg)';
+  });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove('is-dragging');
+    card.style.transform = '';
+    card.style.animation = '';
+  };
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+  card.addEventListener('lostpointercapture', release);
+})();
