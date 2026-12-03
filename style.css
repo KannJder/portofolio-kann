@@ -670,3 +670,17 @@ body{background:#0b0c0f;color:var(--white)}
     transform-origin: 50% -166px !important;
   }
 }
+
+/* Let visitors move the ID card directly with touch or mouse */
+.hanging-photo {
+  touch-action: none !important;
+  cursor: grab !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.hanging-photo.is-dragging {
+  cursor: grabbing !important;
+  animation: none !important;
+  z-index: 12;
+}
+.hanging-photo.is-dragging .profile-photo { pointer-events: none; }
